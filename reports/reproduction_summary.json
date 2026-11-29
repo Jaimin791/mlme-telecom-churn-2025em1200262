@@ -1,0 +1,10 @@
+{
+  "checks": "PASS",
+  "clean_directory": true,
+  "trained_from_raw_csv": true,
+  "tests_passed": true,
+  "real_http_profiled": true,
+  "source_matches_release": true,
+  "model_and_scores_exact_match": true,
+  "tests_count": 23
+}

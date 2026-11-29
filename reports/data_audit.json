@@ -1,0 +1,56 @@
+{
+  "rows": 3150,
+  "raw_columns": 14,
+  "positive_rows": 495,
+  "prevalence": 0.15714285714285714,
+  "raw_missing_cells": 0,
+  "exact_raw_duplicate_rows": 300,
+  "unique_predictor_profiles": 2785,
+  "duplicate_predictor_rows": 365,
+  "profile_label_conflicts": 18,
+  "preview_row_indices": [
+    0,
+    1
+  ],
+  "preview_profiles_assigned_to_train": true,
+  "selected_outer_fold": 2,
+  "selected_inner_fold": 0,
+  "features": [
+    "call_failures",
+    "complaints",
+    "subscription_months",
+    "charge_band",
+    "seconds_of_use",
+    "call_frequency",
+    "sms_frequency",
+    "distinct_called_numbers",
+    "tariff_plan"
+  ],
+  "excluded": [
+    "Status",
+    "Customer Value",
+    "Age Group",
+    "Age"
+  ],
+  "raw_sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+  "split_counts": {
+    "train": {
+      "rows": 1892,
+      "positive": 298,
+      "negative": 1594,
+      "groups": 1681
+    },
+    "validation": {
+      "rows": 627,
+      "positive": 97,
+      "negative": 530,
+      "groups": 552
+    },
+    "test": {
+      "rows": 631,
+      "positive": 100,
+      "negative": 531,
+      "groups": 552
+    }
+  }
+}

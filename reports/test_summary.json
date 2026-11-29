@@ -1,0 +1,7 @@
+{
+  "checks": "PASS",
+  "passed": 23,
+  "warning": "One upstream Starlette/httpx compatibility deprecation warning; no failed tests.",
+  "clean_rebuild": true,
+  "source": "clean-directory reproduce.py execution"
+}

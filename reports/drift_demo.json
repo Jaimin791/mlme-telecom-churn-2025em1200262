@@ -1,0 +1,29 @@
+{
+  "warning_threshold": 0.10325494687379547,
+  "current_window_rows": 256,
+  "current_window_psi": {
+    "call_failures": 0.11156067053694826,
+    "complaints": 0.00670579714386514,
+    "subscription_months": 0.08957898746000983,
+    "charge_band": 0.04667337322383851,
+    "seconds_of_use": 0.06599030154521221,
+    "call_frequency": 0.07505251109603218,
+    "sms_frequency": 0.07768397036252575,
+    "distinct_called_numbers": 0.03199775191193972,
+    "tariff_plan": 0.009972755165766097
+  },
+  "current_window_warning": true,
+  "controlled_shift_psi": {
+    "call_failures": 0.11156067053694826,
+    "complaints": 0.00670579714386514,
+    "subscription_months": 0.08957898746000983,
+    "charge_band": 0.04667337322383851,
+    "seconds_of_use": 5.466699008023425,
+    "call_frequency": 0.07505251109603218,
+    "sms_frequency": 0.07768397036252575,
+    "distinct_called_numbers": 0.03199775191193972,
+    "tariff_plan": 14.134094556377667
+  },
+  "controlled_shift_warning": true,
+  "scope": "Label-free feature-distribution diagnostics only. Controlled shift is synthetic, not observed production drift or evidence of concept drift."
+}

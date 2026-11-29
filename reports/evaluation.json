@@ -1,0 +1,76 @@
+{
+  "test_rows": 631,
+  "test_positive_rows": 100,
+  "test_prevalence": 0.15847860538827258,
+  "selected_model": "rf_depth_12_leaf_5",
+  "metrics": [
+    {
+      "model": "dummy_prior",
+      "average_precision": 0.15847860538827258,
+      "roc_auc": 0.5,
+      "accuracy": 0.15847860538827258,
+      "macro_f1": 0.13679890560875513,
+      "precision": 0.15847860538827258,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "tn": 0,
+      "fp": 531,
+      "fn": 0,
+      "tp": 100,
+      "flagged": 631,
+      "threshold": 0.15750528541226216,
+      "proxy_penalty_per_record": 0.8415213946117274
+    },
+    {
+      "model": "logistic_balanced",
+      "average_precision": 0.8022519051512753,
+      "roc_auc": 0.9440960451977402,
+      "accuracy": 0.7274167987321711,
+      "macro_f1": 0.6690451795472288,
+      "precision": 0.36466165413533835,
+      "recall": 0.97,
+      "specificity": 0.6817325800376648,
+      "tn": 362,
+      "fp": 169,
+      "fn": 3,
+      "tp": 97,
+      "flagged": 266,
+      "threshold": 0.23236656949496012,
+      "proxy_penalty_per_record": 0.3153724247226624
+    },
+    {
+      "model": "selected",
+      "average_precision": 0.8739576392745039,
+      "roc_auc": 0.9726647834274953,
+      "accuracy": 0.8763866877971473,
+      "macro_f1": 0.8162410394265234,
+      "precision": 0.5647058823529412,
+      "recall": 0.96,
+      "specificity": 0.8606403013182674,
+      "tn": 457,
+      "fp": 74,
+      "fn": 4,
+      "tp": 96,
+      "flagged": 170,
+      "threshold": 0.2898646100700047,
+      "proxy_penalty_per_record": 0.18066561014263074
+    }
+  ],
+  "conditional_group_bootstrap_95": {
+    "average_precision": [
+      0.792808545214008,
+      0.9291251686927128
+    ],
+    "recall": [
+      0.9134876110331931,
+      0.9922506009615385
+    ],
+    "proxy_penalty_per_record": [
+      0.1179646758734412,
+      0.2587549160462652
+    ]
+  },
+  "bootstrap_replicates": 500,
+  "interval_scope": "Conditional on frozen models and this historical sample; omits retraining, selection and future-domain uncertainty.",
+  "protocol_sha256": "0574a946248488968ffa88e38f9b65d75b57306dc3541776cd61fcc0db7e05cb"
+}

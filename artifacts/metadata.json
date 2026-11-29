@@ -1,0 +1,73 @@
+{
+  "student": "Jaimin Ashokkumar Purohit",
+  "student_id": "2025EM1200262",
+  "model": "rf_depth_12_leaf_5",
+  "threshold": 0.2898646100700047,
+  "score_semantics": "uncalibrated positive-class model score; not a calibrated churn probability",
+  "model_sha256": "4065fe0ca666a2beda7a8b7f042798fe55379b69f80ee716ffc9b1654d33b17f",
+  "protocol_sha256": "0574a946248488968ffa88e38f9b65d75b57306dc3541776cd61fcc0db7e05cb",
+  "features": [
+    "call_failures",
+    "complaints",
+    "subscription_months",
+    "charge_band",
+    "seconds_of_use",
+    "call_frequency",
+    "sms_frequency",
+    "distinct_called_numbers",
+    "tariff_plan"
+  ],
+  "training_rows": 1892,
+  "training_positive_rows": 298,
+  "training_numeric_medians": {
+    "call_failures": 6.0,
+    "complaints": 0.0,
+    "subscription_months": 35.0,
+    "charge_band": 0.0,
+    "seconds_of_use": 3007.5,
+    "call_frequency": 54.0,
+    "sms_frequency": 21.0,
+    "distinct_called_numbers": 20.0
+  },
+  "training_min": {
+    "call_failures": 0,
+    "complaints": 0,
+    "subscription_months": 3,
+    "charge_band": 0,
+    "seconds_of_use": 0,
+    "call_frequency": 0,
+    "sms_frequency": 0,
+    "distinct_called_numbers": 0
+  },
+  "training_max": {
+    "call_failures": 36,
+    "complaints": 1,
+    "subscription_months": 47,
+    "charge_band": 10,
+    "seconds_of_use": 16980,
+    "call_frequency": 254,
+    "sms_frequency": 515,
+    "distinct_called_numbers": 97
+  },
+  "training_categories": {
+    "tariff_plan": [
+      "contract",
+      "pay_as_you_go"
+    ]
+  },
+  "environment": {
+    "Python": "3.13.13",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "uvicorn": "0.55.0",
+    "httpx": "0.29.0",
+    "pytest": "9.2.0"
+  },
+  "artifact_policy": "Load only generated trusted artifacts. Hash checks detect inconsistency, not authenticity.",
+  "model_version": "churn-4065fe0ca666"
+}

@@ -1,0 +1,56 @@
+{
+  "checks": "PASS",
+  "independent_average_precision_and_auc": true,
+  "models": {
+    "dummy_prior": {
+      "average_precision": 0.15847860538827258,
+      "roc_auc": 0.5,
+      "accuracy": 0.15847860538827258,
+      "macro_f1": 0.13679890560875513,
+      "precision": 0.15847860538827258,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "tn": 0,
+      "fp": 531,
+      "fn": 0,
+      "tp": 100,
+      "flagged": 631,
+      "proxy_penalty_per_record": 0.8415213946117274
+    },
+    "logistic_balanced": {
+      "average_precision": 0.8022519051512755,
+      "roc_auc": 0.9440960451977402,
+      "accuracy": 0.7274167987321711,
+      "macro_f1": 0.6690451795472288,
+      "precision": 0.36466165413533835,
+      "recall": 0.97,
+      "specificity": 0.6817325800376648,
+      "tn": 362,
+      "fp": 169,
+      "fn": 3,
+      "tp": 97,
+      "flagged": 266,
+      "proxy_penalty_per_record": 0.3153724247226624
+    },
+    "selected": {
+      "average_precision": 0.8739576392745042,
+      "roc_auc": 0.9726647834274953,
+      "accuracy": 0.8763866877971473,
+      "macro_f1": 0.8162410394265234,
+      "precision": 0.5647058823529412,
+      "recall": 0.96,
+      "specificity": 0.8606403013182674,
+      "tn": 457,
+      "fp": 74,
+      "fn": 4,
+      "tp": 96,
+      "flagged": 170,
+      "proxy_penalty_per_record": 0.18066561014263074
+    }
+  },
+  "test_n": 631,
+  "test_positive_n": 100,
+  "http_measurements_recomputed": 640,
+  "source_charge_discrepancy_preserved": true,
+  "source_charge_code_10_rows": 7
+}

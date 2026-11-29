@@ -1,0 +1,4 @@
+# Preserve the exact attributed source bytes, including its original CRLF endings.
+data/Customer_Churn.csv -text
+*.joblib -text
+*.png -text

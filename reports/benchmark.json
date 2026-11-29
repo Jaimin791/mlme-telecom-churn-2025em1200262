@@ -1,0 +1,63 @@
+{
+  "scope": "one local uvicorn worker, loopback HTTP with persistent client; 20 warmups excluded; no WAN/TLS/cold-start/autoscaling measurement",
+  "environment": {
+    "platform": "macOS-26.6.1-arm64-arm-64bit-Mach-O",
+    "logical_cpus": 10
+  },
+  "runs": [
+    {
+      "concurrency": 1,
+      "requests": 320,
+      "wall_seconds": 2.3083306250046007,
+      "requests_per_second": 138.62832149504675,
+      "p50_ms": 7.108687510481104,
+      "p95_ms": 7.877712760819123,
+      "p99_ms": 9.204244493157605
+    },
+    {
+      "concurrency": 4,
+      "requests": 320,
+      "wall_seconds": 2.4342480830382556,
+      "requests_per_second": 131.45743124119,
+      "p50_ms": 30.084666999755427,
+      "p95_ms": 35.87875206430909,
+      "p99_ms": 43.59855700575282
+    }
+  ],
+  "batch_ablation": [
+    {
+      "batch_size": 1,
+      "repeats": 20,
+      "median_batch_ms": 7.107500539859757,
+      "records_per_second_at_median": 140.696436727915
+    },
+    {
+      "batch_size": 32,
+      "repeats": 20,
+      "median_batch_ms": 8.262812509201467,
+      "records_per_second_at_median": 3872.7733401144956
+    },
+    {
+      "batch_size": 128,
+      "repeats": 20,
+      "median_batch_ms": 9.851145994616672,
+      "records_per_second_at_median": 12993.412144124937
+    }
+  ],
+  "loaded_pipeline_128_median_ms": 7.357312511885539,
+  "request_timings_file": "http_request_timings.csv",
+  "observed_service_metrics": {
+    "latency_window_limit": 1000,
+    "observed_requests": 722,
+    "status_counts": {
+      "200": 722
+    },
+    "latency_ms": {
+      "p50": 7.239708473207429,
+      "p95": 29.95640454464592,
+      "p99": 30.648275507264767
+    }
+  },
+  "clock": "time.perf_counter",
+  "percentile_method": "numpy.percentile default linear interpolation"
+}
