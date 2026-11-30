@@ -2,9 +2,9 @@
   "checks": "PASS",
   "clean_directory": true,
   "trained_from_raw_csv": true,
-  "tests_passed": true,
+  "tests_count": 25,
   "real_http_profiled": true,
-  "source_matches_release": true,
-  "model_and_scores_exact_match": true,
-  "tests_count": 23
+  "source_formatted": true,
+  "monitor_validation_included": true,
+  "frozen_model_and_scores_preserved": true
 }

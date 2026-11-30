@@ -1,0 +1,76 @@
+{
+  "student": "Jaimin Ashokkumar Purohit",
+  "student_id": "2025EM1200262",
+  "calibration_windows": 500,
+  "evaluation_windows_per_cohort": 500,
+  "profile_draws_per_window": 256,
+  "seeds": {
+    "training_calibration": 4201,
+    "training_evaluation": 4202,
+    "validation_evaluation": 4203
+  },
+  "original_threshold": 0.10325494687379547,
+  "group_candidate_threshold": 0.13669566236081712,
+  "rates": [
+    {
+      "cohort": "training_resamples",
+      "threshold_policy": "original_row_bootstrap",
+      "threshold": 0.10325494687379547,
+      "windows": 500,
+      "warnings": 40,
+      "warning_fraction": 0.08,
+      "conditional_monte_carlo_95": [
+        0.0592981294098526,
+        0.1071063165778513
+      ],
+      "min_window_rows": 264,
+      "max_window_rows": 336
+    },
+    {
+      "cohort": "training_resamples",
+      "threshold_policy": "group_candidate",
+      "threshold": 0.13669566236081712,
+      "windows": 500,
+      "warnings": 8,
+      "warning_fraction": 0.016,
+      "conditional_monte_carlo_95": [
+        0.008129253033388316,
+        0.03125110853339425
+      ],
+      "min_window_rows": 264,
+      "max_window_rows": 336
+    },
+    {
+      "cohort": "validation_resamples",
+      "threshold_policy": "original_row_bootstrap",
+      "threshold": 0.10325494687379547,
+      "windows": 500,
+      "warnings": 198,
+      "warning_fraction": 0.396,
+      "conditional_monte_carlo_95": [
+        0.35408170350275736,
+        0.4395041593132456
+      ],
+      "min_window_rows": 264,
+      "max_window_rows": 341
+    },
+    {
+      "cohort": "validation_resamples",
+      "threshold_policy": "group_candidate",
+      "threshold": 0.13669566236081712,
+      "windows": 500,
+      "warnings": 60,
+      "warning_fraction": 0.12,
+      "conditional_monte_carlo_95": [
+        0.09437490012636912,
+        0.15141959862441057
+      ],
+      "min_window_rows": 264,
+      "max_window_rows": 341
+    }
+  ],
+  "reference": "Training-only bins/proportions are unchanged. All rows of each sampled profile stay together; row counts vary.",
+  "separation": "Candidate threshold is fixed from training calibration windows before evaluating the independent-seed training and validation windows. No test rows or outcomes enter the study.",
+  "limits": "Conditional resampling diagnostics, not independent prospective stream windows or validated production false-positive rates. Validation cohort stability is assumed, not proven. Wilson intervals measure Monte Carlo warning-count uncertainty, not future-domain uncertainty.",
+  "decision": "Retain the original demonstrator threshold and disclosed test-window warning. The candidate is a calibration study, not an approved production replacement or automatic retraining trigger."
+}

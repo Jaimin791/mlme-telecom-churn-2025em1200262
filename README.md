@@ -93,6 +93,7 @@ Individual stages, in a clean project directory with empty `artifacts/` and `rep
 python -m src.train
 python -m src.evaluate
 python -m src.monitor
+python -m src.monitor_validation
 python -m pytest -q
 python -m serving.profile_local
 ```
@@ -116,6 +117,10 @@ The saved demonstration includes both an unmodified held-out window and a contro
 A proposed operational policy is to investigate two consecutive PSI warnings with at least 256 scored records per window, monitor missing/unknown rates separately, and page on failed readiness or any unexpected 5xx in a small pilot. Latency review compares sustained p95 with a load-tested baseline, rather than claiming a production SLO from local measurements. Monitor actual churn quality only after the three-month labels mature, joining decision time, model version and record ID. Review AP, recall and proxy penalties with uncertainty across stable cohorts. Data drift is not the same as concept drift. Retraining requires verified labels, a new leak-free backtest and an approval/rollback gate; this repository does not implement an automatic production retraining scheduler.
 
 The report makes the proposed pilot rules concrete: review p95 above twice a matched-load pilot baseline for three five-minute windows with at least 100 requests each; review missing or unknown-input rates above 1% for two 256-record windows; and investigate an AP drop of at least 0.10 from the frozen 0.874 reference in two monthly mature cohorts with at least 30 positive outcomes each. These are provisional investigation triggers, not empirically validated production guarantees. Quantify uncertainty, check case mix and recalibrate on stable prospective cohorts before using them. Persistent feature collection, outcome joins and alert delivery are not implemented by the local API.
+
+### Group-aware warning-rate study
+
+`src/monitor_validation.py` draws 256 complete predictor profiles per window, retaining all rows within each sampled profile. Training-only bins/proportions remain unchanged. Five hundred training windows (seed 4201) calibrate a candidate maximum-PSI threshold of 0.1367. Independently seeded training and validation resamples (500 each, seeds 4202/4203) give original-threshold warning rates of 8.0% and 39.6%, versus 1.6% and 12.0% at the candidate. Wilson intervals and all 1,500 window records are saved. Row counts vary because profile sizes vary. These are conditional resampling diagnostics, not measured prospective false-alarm rates; validation cohort stability is not proven. The candidate is not automatically deployed. The original threshold, disclosed test-window warning and frozen classifier/test benchmark are retained. The complete rebuild includes this study and 25 regression checks.
 
 ## Optional container recipe
 
