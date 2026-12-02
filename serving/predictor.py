@@ -25,6 +25,17 @@ class Predictor:
             != self.metadata["protocol_sha256"]
         ):
             raise ValueError("Frozen protocol mismatch")
+        # metadata.json is not covered by a checksum, so its decision threshold is
+        # checked against the hashed frozen protocol before the service reports ready.
+        frozen = json.loads((root / "frozen_protocol.json").read_text())["threshold"]
+        threshold = self.metadata["threshold"]
+        if (
+            isinstance(threshold, bool)
+            or not isinstance(threshold, (int, float))
+            or not np.isfinite(threshold)
+            or threshold != frozen
+        ):
+            raise ValueError("Decision threshold does not match frozen protocol")
         self.pipeline = joblib.load(
             root / "model.joblib"
         )  # Only trusted, locally generated artifacts.

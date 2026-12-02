@@ -161,6 +161,15 @@ def test_tampered_artifact_rejected(tmp_path, payload):
         f.write(b"changed")
     with TestClient(create_app(tmp_path / "artifacts")) as c:
         assert c.get("/health").status_code == 503
+    # A changed or non-finite threshold in metadata.json must also fail readiness.
+    meta = json.loads((ROOT / "artifacts/metadata.json").read_text())
+    for i, bad in enumerate([0.01, float("nan"), float("inf"), "0.29", None]):
+        d = tmp_path / f"threshold_{i}"
+        shutil.copytree(ROOT / "artifacts", d)
+        (d / "metadata.json").write_text(json.dumps({**meta, "threshold": bad}))
+        with TestClient(create_app(d)) as c:
+            assert c.get("/health").status_code == 503
+            assert c.post("/predict", json=payload).status_code == 503
 
 
 def test_scoring_error_returns_clear_503(client, payload, monkeypatch):
